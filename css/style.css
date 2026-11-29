@@ -41,17 +41,20 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: -10%;
+  inset: 0;
   z-index: -2;
-  background: url("../images/portfolio/04-bride-twirl-marigold.webp") center / cover;
-  filter: blur(70px) saturate(1.4);
+  background:
+    radial-gradient(60% 45% at 18% 12%, rgba(176, 128, 28, 0.55), transparent 70%),
+    radial-gradient(45% 40% at 88% 38%, rgba(150, 46, 96, 0.5), transparent 70%),
+    radial-gradient(60% 45% at 25% 92%, rgba(96, 52, 140, 0.5), transparent 70%),
+    var(--bg);
 }
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgba(10, 11, 12, 0.8);
+  background: rgba(10, 11, 12, 0.35);
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }

@@ -25,6 +25,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
 
   <!-- Helps Google understand this is a local photography business -->
   <script type="application/ld+json">
@@ -319,7 +320,24 @@
   <a class="wa-float" href="https://wa.me/923133637863?text=Hi%2C%20I%20would%20like%20to%20book%20a%20shoot." aria-label="Message us on WhatsApp">
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8.200L6 22v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
   </a>
+  <!-- Chat helper -->
+  <button class="chat-toggle" id="chatToggle" type="button" aria-label="Ask a question" aria-expanded="false" aria-controls="chatPanel">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 0 0-9 9c0 1.8.5 3.4 1.4 4.8L3.5 20.5l3.8-1A9 9 0 1 0 12 3z"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></svg>
+  </button>
+  <section class="chat-panel" id="chatPanel" aria-label="Ask Addyy's Click and Films" hidden>
+    <div class="chat-head">
+      <div><strong>Ask us</strong><span>Quick answers, or WhatsApp for a quote</span></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="200">
+      <button type="submit">Send</button>
+    </form>
+  </section>
 
+  <script src="js/chat.js" defer></script>
   <script>
     // Turns the form answers into a WhatsApp message and opens it.
     document.getElementById("bookForm").addEventListener("submit", function (event) {

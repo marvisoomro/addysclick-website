@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keeps this page out of Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ledger</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-wrap">
+
+    <!-- Shown when nobody is signed in -->
+    <section id="loginView" class="glass admin-card">
+      <h1>Ledger</h1>
+      <p class="section-note">Sign in to manage events and member payouts.</p>
+      <form id="loginForm" class="form">
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Shown after signing in -->
+    <section id="appView" class="admin-app" hidden>
+      <header class="admin-top">
+        <h1>Ledger</h1>
+        <div>
+          <span id="userEmail" class="section-note"></span>
+          <button class="btn btn-ghost btn-small" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <!-- Totals across all events -->
+      <div class="summary">
+        <div class="glass stat"><span>Total earned</span><strong id="sumBudget">0</strong></div>
+        <div class="glass stat"><span>Shared with members</span><strong id="sumUsed">0</strong></div>
+        <div class="glass stat"><span>Left over</span><strong id="sumLeft">0</strong></div>
+        <div class="glass stat"><span>Loans owed to you</span><strong id="sumLoans">0</strong></div>
+      </div>
+
+      <!-- Add an event -->
+      <section class="glass admin-card admin-panel">
+        <h2>Add event</h2>
+        <form id="eventForm" class="form">
+          <div class="form-row3">
+            <label>Date
+              <input type="date" name="date" required>
+            </label>
+            <label>Event
+              <input type="text" name="title" placeholder="For example, Khan wedding">
+            </label>
+            <label>Total budget (PKR)
+              <input type="number" name="income" id="eventIncome" min="0" step="1" required>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Member</th><th>Amount</th><th>Loan owed</th><th>Loan deducted</th><th>Paid in cash</th></tr>
+              </thead>
+              <tbody id="eventMemberRows"></tbody>
+            </table>
+          </div>
+          <div class="event-totals">
+            <span>Used <strong id="eventUsed">0</strong></span>
+            <span>Remaining <strong id="eventRemaining">0</strong></span>
+          </div>
+          <p class="form-error" id="eventError" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" id="eventSave">Save event</button>
+        </form>
+      </section>
+
+      <!-- Past events -->
+      <section class="glass admin-card admin-panel">
+        <h2>Events</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Date</th><th>Event</th><th>Budget</th><th>Used</th><th>Loans deducted</th><th>Paid in cash</th><th>Remaining</th><th></th></tr>
+            </thead>
+            <tbody id="eventRows"></tbody>
+          </table>
+        </div>
+        <p class="form-error" id="eventsError" role="alert" hidden></p>
+      </section>
+
+      <!-- Record a loan -->
+      <section class="glass admin-card admin-panel">
+        <h2>Record a loan</h2>
+        <form id="loanForm" class="form loan-form">
+          <label>Member
+            <select name="member" id="loanMember" required></select>
+          </label>
+          <label>Amount (PKR)
+            <input type="number" name="amount" min="1" step="1" required>
+          </label>
+          <label>Date
+            <input type="date" name="date" required>
+          </label>
+          <label>Note (optional)
+            <input type="text" name="note">
+          </label>
+          <button class="btn btn-primary" type="submit">Save loan</button>
+        </form>
+        <p class="form-error" id="loanError" role="alert" hidden></p>
+      </section>
+
+      <!-- Members -->
+      <section class="glass admin-card admin-panel">
+        <h2>Members</h2>
+        <form id="memberForm" class="form member-form">
+          <label>Name
+            <input type="text" name="name" required>
+          </label>
+          <label>Default amount per event (PKR)
+            <input type="number" name="share" min="0" step="1" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Add member</button>
+        </form>
+        <p class="form-error" id="memberError" role="alert" hidden></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Name</th><th>Default amount</th><th>Loan balance</th><th></th></tr>
+            </thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- All entries -->
+      <section class="glass admin-card admin-panel">
+        <div class="panel-head">
+          <h2>All entries</h2>
+          <button class="btn btn-ghost btn-small" id="exportBtn" type="button">Download CSV</button>
+        </div>
+        <p class="section-note">Every amount, loan and loan deduction, newest first. Entries that belong to an event change when you delete that event.</p>
+        <p class="form-error" id="entriesError" role="alert" hidden></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Date</th><th>Member</th><th>Type</th><th>Event</th><th>Amount</th><th>Note</th><th></th></tr>
+            </thead>
+            <tbody id="entryRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reset -->
+      <section class="glass admin-card admin-panel">
+        <h2>Reset</h2>
+        <p class="section-note">Deletes every member, event and entry. This cannot be undone, so download the CSV first.</p>
+        <div><button class="btn btn-ghost btn-small danger-btn" id="resetBtn" type="button">Reset everything</button></div>
+        <p class="form-error" id="resetError" role="alert" hidden></p>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
